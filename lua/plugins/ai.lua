@@ -1,4 +1,8 @@
 -- AI: copilot ghost text (accepted via <C-a>/<C-s>/<C-d>) and sidekick (NES + CLI agents).
+local function has_copilot()
+  return vim.fn.executable("copilot-language-server") == 1
+end
+
 local function salt_suggestions()
   -- Keep user-related Salt files out of suggestions for both filetype names.
   return not vim.fs.basename(vim.api.nvim_buf_get_name(0)):match(".*user.*")
@@ -10,13 +14,11 @@ return {
     dependencies = {
       {
         "AndreM222/copilot-lualine",
-        enabled = function()
-          return vim.fn.executable("node") == 1
-        end,
+        enabled = has_copilot,
       },
     },
     opts = function(_, opts)
-      if vim.fn.executable("node") == 1 then
+      if has_copilot() then
         table.insert(opts.sections.lualine_x, { "copilot", show_colors = true })
       end
       table.insert(opts.sections.lualine_x, {
@@ -33,9 +35,7 @@ return {
   },
   {
     "zbirenbaum/copilot.lua",
-    enabled = function()
-      return vim.fn.executable("node") == 1
-    end,
+    enabled = has_copilot,
     event = "InsertEnter",
     cmd = "Copilot",
     keys = {
@@ -105,8 +105,7 @@ return {
         ["."] = false,
       },
       -- The plugin's default downloads a glibc-linked native server that does not run
-      -- on NixOS.  Use the one the system provides (nixpkgs copilot-language-server,
-      -- on PATH via the neovim wrapper); a name alone means "resolve via PATH".
+      -- on NixOS. Resolve the packaged server via PATH instead.
       server = {
         type = "binary",
         custom_server_filepath = "copilot-language-server",
