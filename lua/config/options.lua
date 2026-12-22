@@ -76,11 +76,6 @@ vim.opt.diffopt = {
   "iwhite",
 }
 
--- Folding: LSP folding ranges, falling back to treesitter. Everything open by default.
-o.foldmethod = "expr"
-o.foldexpr = "v:lua.vim.lsp.foldexpr()"
-o.foldlevelstart = 99
-
 -- Timing
 o.updatetime = 200
 o.timeoutlen = 400

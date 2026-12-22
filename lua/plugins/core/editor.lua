@@ -1,6 +1,11 @@
--- Core editing: shared library, key hints and the file explorer.
+-- Core editing: shared library, folding, key hints and the file explorer.
 return {
   { "nvim-lua/plenary.nvim", lazy = true }, -- library; loaded as a dependency
+  {
+    "MarcusSanchez/crease.nvim",
+    event = { "BufReadPost", "BufNewFile" },
+    opts = {},
+  },
   {
     "stevearc/oil.nvim",
     cmd = "Oil",
